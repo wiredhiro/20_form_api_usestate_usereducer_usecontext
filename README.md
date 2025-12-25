@@ -1,46 +1,54 @@
-# Getting Started with Create React App
+# React Hooks フォーム & API連携 サンプル
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React Hooksの`useState`、`useReducer`、`useContext`を組み合わせて、フォーム送信とAPI連携を実装するサンプルアプリケーションです。
 
-## Available Scripts
+## 学習ポイント
 
-In the project directory, you can run:
+| Hook | 用途 |
+|------|------|
+| `useState` | フォーム入力値の管理 |
+| `useReducer` | API送信ステータス（idle/loading/success/error）の管理 |
+| `useContext` | コンポーネント間での状態共有 |
 
-### `npm start`
+## 機能
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- テキスト入力フォーム
+- 送信ボタン（送信中は無効化）
+- 送信状態の表示（送信中... / 成功 / エラー）
+- ダミーAPI（1秒後に成功応答をシミュレート）
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## コンポーネント構成
 
-### `npm test`
+```
+App
+└── StatusProvider (useReducer + Context)
+    └── MyForm (useState + useContext)
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **StatusProvider**: `useReducer`で状態管理し、Contextで子コンポーネントに提供
+- **MyForm**: フォーム入力とAPI送信を処理
 
-### `npm run build`
+## 状態遷移
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+idle → loading → success
+              └→ error
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## セットアップ
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+# 依存関係のインストール
+npm install
 
-### `npm run eject`
+# 開発サーバーの起動
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+http://localhost:3000 で確認できます。
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 技術スタック
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- React 18.3.1
+- TypeScript 4.9.5
+- Create React App
